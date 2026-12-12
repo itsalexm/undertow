@@ -1,0 +1,13 @@
+{
+  "name": "undertow",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "XDG_CONFIG_HOME=\"$HOME/.config/cf-personal\" npx wrangler@4 dev",
+    "deploy": "XDG_CONFIG_HOME=\"$HOME/.config/cf-personal\" npx wrangler@4 deploy",
+    "audio": "python3 audio/mix.py score1"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
+  }
+}

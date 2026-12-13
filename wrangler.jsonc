@@ -8,5 +8,6 @@
     "run_worker_first": ["/*.mp4", "/*.m4a"]
   },
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "undertow-media" }],
-  "routes": [{ "pattern": "undertow.alexmichael.net", "custom_domain": true }]
+  "routes": [{ "pattern": "undertow.alexmichael.net", "custom_domain": true }],
+  "observability": { "logs": { "enabled": true, "invocation_logs": true } }
 }

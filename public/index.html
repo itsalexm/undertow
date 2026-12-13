@@ -139,7 +139,7 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 -->
-<pre id="error"></pre><audio id="music" preload="auto" src="undertow.m4a"></audio>
+<pre id="error"></pre><audio id="music" preload="none" src="undertow.m4a"></audio>
 <script type="x-shader" id="shared">uniform float aspect, T, zoom, flip, roll, night, aerial, storm, water, dusk, glowUp;
 uniform vec2 resolution;
 uniform vec3 eye, forward, right, up, sun;
@@ -1782,7 +1782,7 @@ function toVideo(){
 }
 window.onerror=toVideo
 </script>
-<script>
+<script type="text/plain" id="film">
 'use strict'
 const $=id=>document.getElementById(id)
 const {PI,sin,cos,pow,exp,hypot,min,max,abs,floor,round,sqrt,log,tan,atan2}=Math, tau=PI*2
@@ -2728,9 +2728,17 @@ async function boot(){
  frame();resize(want())
  render(5.6);show(0)
  $('start').disabled=false;controls()
+ // Fetch the soundtrack once the page is up, so it doesn't compete with the first screen.
+ music.preload='auto'
 }
 boot()
 
+</script>
+<script>
+// Paint the page first, then build the film's scenes, which takes seconds on phones.
+if(matchMedia('(pointer:coarse)').matches)document.getElementById('hint').innerHTML='Tap to send &nbsp; · &nbsp; Sound on'
+{let ran=false;const go=()=>{if(ran)return;ran=true;const s=document.createElement('script');s.textContent=document.getElementById('film').textContent;document.body.append(s)}
+requestAnimationFrame(()=>setTimeout(go,0));setTimeout(go,250)}
 </script>
 </body></html>
 

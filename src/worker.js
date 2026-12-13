@@ -1,11 +1,17 @@
-// Static files come from ./public. The MP4s are too big for static assets, so they live in R2
-// and are streamed from here with byte-range support, which Safari needs to play video at all.
-const VIDEOS = new Set(['undertow.mp4', 'undertow-720.mp4', 'undertow-vertical.mp4'])
+// Static files come from ./public. The media lives in R2 and is streamed from here with
+// byte-range support, which Safari needs to play audio or video at all. Static assets
+// answer range requests with the whole file.
+const MEDIA = {
+  'undertow.mp4': 'video/mp4',
+  'undertow-720.mp4': 'video/mp4',
+  'undertow-vertical.mp4': 'video/mp4',
+  'undertow.m4a': 'audio/mp4',
+}
 
 export default {
   async fetch(request, env) {
     const key = new URL(request.url).pathname.slice(1)
-    if (!VIDEOS.has(key)) return env.ASSETS.fetch(request)
+    if (!MEDIA[key]) return env.ASSETS.fetch(request)
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response(null, { status: 405, headers: { allow: 'GET, HEAD' } })
     }
@@ -17,7 +23,7 @@ export default {
 
     const headers = new Headers()
     object.writeHttpMetadata(headers)
-    headers.set('content-type', 'video/mp4')
+    headers.set('content-type', MEDIA[key])
     headers.set('etag', object.httpEtag)
     headers.set('accept-ranges', 'bytes')
     headers.set('cache-control', 'public, max-age=86400')
